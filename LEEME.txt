@@ -1,0 +1,11 @@
+ESTRUCTURAS 2D Móvil 1.0 — aplicación web progresiva (PWA)
+
+1. Extrae todos los archivos en una carpeta y publícalos juntos en un alojamiento HTTPS estático. No se incluye alojamiento ni una URL pública.
+2. Abre la URL de index.html en Chrome para Android. Menú ⋮ > Instalar aplicación o Añadir a pantalla de inicio (según navegador).
+3. Una vez instalada y almacenada en caché, puede funcionar sin internet.
+
+Alternativa de prueba: abre ESTRUCTURAS_MOVIL_1.html en un navegador que ejecute JavaScript local. Un visor de documentos no sirve.
+
+Importa la foto, traza barras, calibra una distancia, edita apoyos y rótulas, convierte a modelo. Confirma las cotas, añade cargas y resuelve. Las sugerencias de líneas no son reconocimiento estructural ni OCR. Los proyectos numéricos se pueden exportar como JSON. Las fotos y su trazado se conservan solo durante la sesión.
+
+Uso educativo, pórticos planos isostáticos; no es un APK ni un programa validado para diseño de obras.
