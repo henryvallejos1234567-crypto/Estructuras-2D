@@ -1,11 +1,31 @@
-ESTRUCTURAS 2D Móvil 1.0 — aplicación web progresiva (PWA)
+ESTRUCTURAS 2D MÓVIL 3.0 — IA (BETA), TEMAS Y DIAGRAMAS
 
-1. Extrae todos los archivos en una carpeta y publícalos juntos en un alojamiento HTTPS estático. No se incluye alojamiento ni una URL pública.
-2. Abre la URL de index.html en Chrome para Android. Menú ⋮ > Instalar aplicación o Añadir a pantalla de inicio (según navegador).
-3. Una vez instalada y almacenada en caché, puede funcionar sin internet.
+Este paquete contiene el cliente y el servidor de reconocimiento. No incluye claves API, ni una cuenta o un servicio ya desplegado. No es un APK. No reemplaza la revisión de datos y no debe usarse para diseño real sin verificación profesional.
 
-Alternativa de prueba: abre ESTRUCTURAS_MOVIL_1.html en un navegador que ejecute JavaScript local. Un visor de documentos no sirve.
+1. Servidor de reconocimiento (Cloudflare Workers)
+   - Crea una cuenta en Cloudflare y un Worker independiente en Workers & Pages. En el editor del Worker, sustituye el código por servidor/worker.mjs y despliega.
+   - En Settings > Variables and Secrets, añade los secretos OPENAI_API_KEY (clave de un proyecto de OpenAI API, no contraseña de ChatGPT) y APP_TOKEN (contraseña aleatoria fuerte, de al menos 16 caracteres, creada por ti). No pegues la clave API en GitHub ni en la app.
+   - La variable APP_ORIGIN es opcional: ya está configurada por defecto para https://henryvallejos1234567-crypto.github.io. Si alojas en otra dirección, indica exclusivamente el origen HTTPS, sin ruta ni barra final. OPENAI_MODEL es opcional y por defecto gpt-4.1; debe admitir imágenes y salidas estructuradas.
+   - Se necesita acceso a la API y crédito disponible. Consulta precios y límites antes de habilitar el uso. La aplicación no controla la facturación de la API. No compartas APP_TOKEN ni habilites acceso público sin control de uso. Conserva la dirección HTTPS del Worker.
 
-Importa la foto, traza barras, calibra una distancia, edita apoyos y rótulas, convierte a modelo. Confirma las cotas, añade cargas y resuelve. Las sugerencias de líneas no son reconocimiento estructural ni OCR. Los proyectos numéricos se pueden exportar como JSON. Las fotos y su trazado se conservan solo durante la sesión.
+2. Actualización del repositorio GitHub Estructuras-2D
+   - Copia únicamente web/index.html y web/sw.js sobre los archivos homónimos del repositorio público en la rama main (Commit changes). Los iconos y el manifiesto no cambian. No subas servidor/ ni secretos al repositorio público. El Worker se aloja de forma separada.
+   - Tras la publicación, abre nuevamente la aplicación instalada con conexión. Si aparece la versión antigua, cierra y vuelve a abrir; comprueba que muestre MÓVIL 3.0 · IA. No borres datos del sitio sin guardar tus proyectos.
 
-Uso educativo, pórticos planos isostáticos; no es un APK ni un programa validado para diseño de obras.
+3. Uso
+   - En la sección Foto introduce la dirección HTTPS del Worker y APP_TOKEN (no la clave API), confirma el permiso de envío y posibles cargos y pulsa Activar reconocimiento IA. La contraseña queda en memoria de la sesión; al cerrar completamente la aplicación puede ser necesario volver a introducirla.
+   - Importa una foto. Si está activado, se enviará automáticamente al servicio de IA, que devuelve un modelo de nudos, barras, apoyos, rótulas, cargas y cotas. Puedes desactivar el envío en cualquier momento. La imagen es procesada por el servicio externo; no se guarda en el repositorio GitHub. Se solicita store:false a la API, sin garantizar ausencia de retención del proveedor.
+   - Revisa las lecturas y el dibujo generado; pulsa Confirmar modelo y resolver. Si faltan datos esenciales, el programa no permite confirmar un modelo incompleto; recorta la foto o toma otra. El dibujo manual sigue como alternativa opcional. La comprobación de equilibrio no garantiza una lectura correcta de la fotografía.
+
+4. Estado de pruebas y límites
+   - Sintaxis de JavaScript, importación estructurada, rechazo de datos incompletos y cotas contradictorias y equilibrio de una viga: comprobados con Node.js.
+   - Servidor: autenticación, restricción de origen y respuesta de API simulada comprobados.
+   - Versión 3.0: nueve modelos resueltos con residuos de equilibrio inferiores a 1e-12; comprobación de etiquetas, temas, ampliación y filtros en Chromium con viewport móvil mediante carga directa del HTML. La navegación local fue bloqueada: no se comprobó la persistencia tras reinicio ni la actualización de la PWA en un dispositivo real.
+   - No se ha desplegado el Worker ni realizado una llamada real a la API. No se ha probado en Android físico.
+   - Es reconocimiento experimental; puede confundir cotas, apoyos, rótulas o cargas manuscritas. Requiere Internet para nuevas fotos. El motor numérico existente conserva su límite de análisis isostático.
+
+5. Nuevas herramientas de visualización
+   - El botón Modo oscuro / Modo claro se encuentra en la cabecera y guarda la preferencia en el almacenamiento local cuando está disponible.
+   - Resultados > M, Q, N: se etiquetan los extremos, cambios de intervalo, extremos locales, cruces por cero y los dos límites de los saltos. También puedes mostrar puntos medios u ocultar etiquetas (el corte seleccionado sigue visible).
+   - Leer valores permite desplazarte lateralmente; Vista completa encuadra todo el diagrama; Ampliar + aumenta su tamaño. La tabla Todos los valores señalados permite comprobar valores en modelos densos.
+   - Si ya configuraste el Worker de la versión 2, no necesitas reemplazarlo: el protocolo no ha cambiado.
